@@ -88,6 +88,7 @@
     }
 
     .controls {
+      <button id="copyBetaInviteBtn" type="button">Copy Beta Invite</button> #fgh
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -745,6 +746,30 @@
 
     applyTheme(state.theme);
     renderIdeas();
+
+    document.getElementById("copyBetaInviteBtn").addEventListener("click", async (e) => {
+  const inviteText = [
+    "Hey! I built an Automated PDF Pay Stub Parser (Beta) that extracts gross pay, net pay, taxes, deductions, and YTD totals into an editable table with math-check warnings and CSV/JSON export.",
+    "",
+    "Try it here: https://jasons922.github.io/idea-hub/",
+    "Or full screen: https://paystub-parser.streamlit.app/",
+    "",
+    "Quick notes:",
+    "- Please use 5-10 anonymized, redacted, or sample PDFs only (no real SSNs/sensitive info).",
+    "- Paste your Gemini API key in the sidebar (session-only, never stored).",
+    "- Let me know what payroll layout tripped it up and roughly how much time it saved!"
+  ].join("\n");
+
+  const btn = e.currentTarget;
+  const original = btn.textContent;
+  try {
+    await navigator.clipboard.writeText(inviteText);
+    btn.textContent = "Copied!";
+  } catch {
+    window.prompt("Copy your beta invite:", inviteText);
+  }
+  setTimeout(() => (btn.textContent = original), 2000);
+});
   </script>
 </body>
 </html>
