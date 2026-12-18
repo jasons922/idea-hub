@@ -3,983 +3,748 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scriven Integrated Tech Solutions (S.I.T.S.) — Idea & Opportunity Hub</title>
+  <title>S.I.T.S. — Idea Hub &amp; Pay Stub Parser</title>
   <style>
-    :root[data-theme="dark"] {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-2: #182032;
-      --surface-hover: #1e283e;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-faint: #64748b;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.14);
-      --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.14);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
-      --purple: #c084fc;
-      --purple-soft: rgba(192, 132, 252, 0.14);
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      --backdrop: rgba(2, 6, 23, 0.72);
+    :root {
+      --bg: #0b1020;
+      --surface: #121930;
+      --surface-2: #192342;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --border: rgba(148, 163, 184, 0.2);
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --danger: #ef4444;
     }
 
-    :root[data-theme="light"] {
+    [data-theme="light"] {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-2: #f1f5f9;
-      --surface-hover: #e2e8f0;
-      --border: rgba(15, 23, 42, 0.12);
-      --border-strong: rgba(15, 23, 42, 0.22);
       --text: #0f172a;
-      --text-muted: #475569;
-      --text-faint: #64748b;
-      --accent: #0284c7;
-      --accent-2: #4f46e5;
-      --accent-soft: rgba(2, 132, 199, 0.11);
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
-      --warning: #d97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
       --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
-      --purple: #7e22ce;
-      --purple-soft: rgba(126, 34, 206, 0.12);
-      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-      --backdrop: rgba(15, 23, 42, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
+    .header-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
-    }
-
-    /* Header */
-    header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      gap: 0.75rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 0.75rem;
     }
 
-    .logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
       display: grid;
       place-items: center;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 0.03em;
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
     }
 
     .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      margin: 0;
+      font-size: 1.05rem;
     }
 
     .brand p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 2px;
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    .header-actions {
+    .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 0.5rem;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--text-faint);
-      display: inline-block;
-      margin-right: 6px;
-    }
-
-    .status-dot.connected {
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
-    }
-
-    /* Buttons & Inputs */
-    button, select, input, textarea {
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    button {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 0.25rem;
       border-radius: 10px;
-      padding: 8px 13px;
-      font-weight: 500;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button, .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.48rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      gap: 0.35rem;
     }
 
-    button:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+    button.primary, .btn.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
     }
 
-    button.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: none;
-      color: #ffffff;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+    button.primary:hover, .btn.primary:hover {
+      background: var(--accent-hover);
     }
 
-    button.primary:hover {
-      filter: brightness(1.06);
+    main {
+      max-width: 1240px;
+      margin: 1.25rem auto 3rem;
+      padding: 0 1.25rem;
     }
 
-    button.ai-btn {
-      background: var(--purple-soft);
-      border-color: rgba(192, 132, 252, 0.35);
-      color: var(--purple);
-      font-weight: 600;
+    .panel[hidden] {
+      display: none;
     }
 
-    button.ai-btn:hover {
-      filter: brightness(1.08);
-    }
-
-    button.danger {
-      color: var(--danger);
-      border-color: rgba(248, 113, 113, 0.3);
-    }
-
-    button.danger:hover {
-      background: var(--danger-soft);
-    }
-
-    button.icon-btn {
-      padding: 7px 10px;
-    }
-
-    button.active-view {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="password"],
-    input[type="url"],
-    select,
-    textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--accent);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 96px;
-    }
-
-    /* Stats */
-    .stats-grid {
+    .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
     }
 
-    .stat-card {
+    .stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
     }
 
-    .stat-label {
+    .stat .label {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 600;
+      color: var(--muted);
     }
 
-    .stat-value {
-      font-size: 1.65rem;
+    .stat .value {
+      font-size: 1.35rem;
       font-weight: 700;
-      margin-top: 4px;
-      letter-spacing: -0.02em;
+      margin-top: 0.15rem;
     }
 
-    .stat-sub {
-      font-size: 0.78rem;
-      color: var(--text-faint);
-      margin-top: 2px;
-    }
-
-    /* Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    }
+
+    input, select, textarea {
       background: var(--surface);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font: inherit;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+    input[type="search"] {
+      min-width: 220px;
       flex: 1;
-      min-width: 260px;
     }
 
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 200px;
-      max-width: 320px;
-    }
-
-    .search-box input {
-      padding-left: 34px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-faint);
-      pointer-events: none;
-      font-size: 0.9rem;
-    }
-
-    .filters select {
-      width: auto;
-      min-width: 145px;
-    }
-
-    .view-toggle {
-      display: flex;
-      gap: 6px;
-    }
-
-    /* Cards Grid */
-    .ideas-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.9rem;
     }
 
-    .idea-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 12px;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .idea-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
+      gap: 0.6rem;
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
+      gap: 0.5rem;
       align-items: flex-start;
-      gap: 10px;
     }
 
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .card h3 {
+      margin: 0;
+      font-size: 1rem;
     }
 
     .badge {
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 3px 9px;
+      font-size: 0.74rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 999px;
-      border: 1px solid transparent;
-    }
-
-    .badge-category {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .status-idea {
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border-color: var(--border);
-    }
-
-    .status-validating {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .status-in-progress {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .status-live-beta {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .status-launched {
-      background: var(--purple-soft);
-      color: var(--purple);
-    }
-
-    .prio-high {
-      color: var(--danger);
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .prio-medium {
-      color: var(--warning);
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
-    .prio-low {
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
-    .idea-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-top: 8px;
-      line-height: 1.35;
-    }
-
-    .idea-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
-      font-size: 0.85rem;
-    }
-
-    .revenue-pill {
-      font-weight: 700;
-      color: var(--success);
-      background: var(--success-soft);
-      padding: 2px 9px;
-      border-radius: 8px;
-    }
-
-    .live-link-btn {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .idea-notes {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      white-space: pre-line;
-      max-height: 135px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .tag {
-      font-size: 0.73rem;
-      color: var(--text-muted);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 7px;
+      white-space: nowrap;
     }
 
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.76rem;
-      color: var(--text-faint);
+    .meta {
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .card-actions {
       display: flex;
-      gap: 6px;
-    }
-
-    /* Table View */
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow-x: auto;
-      box-shadow: var(--shadow);
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
-      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     th, td {
-      padding: 13px 14px;
+      padding: 0.7rem 0.8rem;
       border-bottom: 1px solid var(--border);
-      vertical-align: top;
+      text-align: left;
+      font-size: 0.9rem;
     }
 
     th {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
       background: var(--surface-2);
-      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: rgba(148, 163, 184, 0.04);
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 56px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: 16px;
-      color: var(--text-muted);
-    }
-
-    .empty-state h3 {
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: var(--backdrop);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
+    .parser-header {
       display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 620px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
     }
 
-    .modal-header h2 {
+    .parser-header h2 {
+      margin: 0;
       font-size: 1.15rem;
-      font-weight: 700;
+    }
+
+    .parser-header p {
+      margin: 0.2rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .embed-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      min-height: 820px;
+    }
+
+    .embed-placeholder {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    iframe {
+      width: 100%;
+      height: 860px;
+      border: 0;
+      display: block;
+    }
+
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      width: min(540px, 94vw);
+      padding: 1.1rem;
+    }
+
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.7);
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 0.7rem;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-group label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .revenue-combo {
+    .form-row {
       display: grid;
-      grid-template-columns: 1fr 115px;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
     }
 
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .ai-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .ai-output {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.88rem;
-      white-space: pre-wrap;
-      min-height: 130px;
-      max-height: 310px;
-      overflow-y: auto;
-      margin-bottom: 12px;
-    }
-
-    .helper-text {
-      font-size: 0.78rem;
-      color: var(--text-faint);
-      margin-top: 4px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 11px 16px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      font-size: 0.88rem;
-      font-weight: 500;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      pointer-events: none;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 640px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .revenue-combo {
-        grid-template-columns: 1fr 105px;
-      }
+    label {
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <header>
+    <div class="header-inner">
       <div class="brand">
-        <div class="logo">SITS</div>
+        <div class="monogram">SITS</div>
         <div>
-          <h1>Scriven Integrated Tech Solutions (S.I.T.S.)</h1>
-          <p>Idea &amp; Business Opportunity Hub • Powered by Browser Storage &amp; Gemini AI</p>
+          <h1>Scriven Integrated Tech Solutions</h1>
+          <p>Idea &amp; Opportunity Hub + Embedded Tooling</p>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button id="themeToggleBtn" class="icon-btn" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
-          <span id="themeIcon">☀️</span>
-          <span id="themeLabel">Light</span>
-        </button>
-        <button id="aiSettingsBtn" title="Configure Gemini API Key">
-          <span id="aiStatusDot" class="status-dot"></span>
-          <span>AI Settings</span>
-        </button>
-        <button id="exportBtn" title="Download JSON Backup">Export JSON</button>
-        <button id="importBtn" title="Restore from JSON Backup">Import JSON</button>
-        <input type="file" id="importFileInput" accept=".json,application/json" hidden />
-        <button id="newIdeaBtn" class="primary">+ New Idea</button>
-      </div>
-    </header>
-
-    <section class="stats-grid" id="statsGrid">
-      <div class="stat-card">
-        <div class="stat-label">Total Opportunities</div>
-        <div class="stat-value" id="statTotal">0</div>
-        <div class="stat-sub" id="statFilteredSub">Showing 0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Beta / Live &amp; Active</div>
-        <div class="stat-value" id="statActive">0</div>
-        <div class="stat-sub">Beta / Live, In Progress &amp; Validating</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">High Priority</div>
-        <div class="stat-value" id="statHigh">0</div>
-        <div class="stat-sub">Top-focus opportunities</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Est. Pipeline Value</div>
-        <div class="stat-value" id="statRevenue">$0</div>
-        <div class="stat-sub" id="statRevenueSub">$0/mo recurring + one-time</div>
-      </div>
-    </section>
-
-    <section class="toolbar">
-      <div class="filters">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Search ideas, notes, tags..." />
+      <div class="controls">
+        <div class="tabs" role="tablist" aria-label="Workspace views">
+          <button id="tab-hub" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-hub">
+            Idea Hub
+          </button>
+          <button id="tab-parser" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-parser">
+            Pay Stub Parser
+          </button>
         </div>
+        <button id="themeToggle" type="button" title="Toggle light/dark mode">Theme: Dark</button>
+      </div>
+    </div>
+  </header>
 
-        <select id="categoryFilter" aria-label="Filter by category">
-          <option value="ALL">All Categories</option>
-          <option value="AI & Automation">AI &amp; Automation</option>
-          <option value="Cybersecurity">Cybersecurity</option>
-          <option value="Digital Products">Digital Products</option>
-          <option value="SaaS / Micro-Tools">SaaS / Micro-Tools</option>
-          <option value="Client Services">Client Services</option>
-          <option value="Content & Media">Content &amp; Media</option>
-        </select>
+  <main>
+    <!-- TAB 1: S.I.T.S. IDEA HUB -->
+    <section id="panel-hub" class="panel" role="tabpanel" aria-labelledby="tab-hub">
+      <div class="stats" id="stats"></div>
 
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search ideas, tags, notes..." />
         <select id="statusFilter" aria-label="Filter by status">
-          <option value="ALL">All Statuses</option>
+          <option value="all">All Statuses</option>
           <option value="Beta / Live">Beta / Live</option>
           <option value="In Progress">In Progress</option>
-          <option value="Validating">Validating</option>
-          <option value="Idea">Idea</option>
-          <option value="Launched">Launched</option>
+          <option value="Concept">Concept</option>
         </select>
-
-        <select id="priorityFilter" aria-label="Filter by priority">
-          <option value="ALL">All Priorities</option>
-          <option value="High">High Priority</option>
-          <option value="Medium">Medium Priority</option>
-          <option value="Low">Low Priority</option>
+        <select id="sortSelect" aria-label="Sort ideas">
+          <option value="priority">Sort: Priority</option>
+          <option value="revenue">Sort: Est. Monthly Revenue</option>
+          <option value="title">Sort: Title (A-Z)</option>
         </select>
-
-        <select id="sortSelect" aria-label="Sort opportunities">
-          <option value="priority-desc">Sort: Priority (High → Low)</option>
-          <option value="priority-asc">Sort: Priority (Low → High)</option>
-          <option value="revenue-desc">Sort: Revenue (High → Low)</option>
-          <option value="newest">Sort: Newest Updated</option>
-          <option value="title-asc">Sort: Title (A → Z)</option>
-        </select>
+        <button id="viewToggle" type="button">View: Grid</button>
+        <button id="addIdeaBtn" class="primary" type="button">+ New Idea</button>
+        <button id="exportJsonBtn" type="button">Export JSON</button>
+        <label class="btn" style="margin:0;">
+          Import JSON
+          <input id="importJsonInput" type="file" accept="application/json" hidden />
+        </label>
       </div>
 
-      <div class="view-toggle">
-        <button id="gridViewBtn" class="active-view" title="Grid View">Grid</button>
-        <button id="tableViewBtn" title="Table View">Table</button>
-      </div>
+      <div id="ideasContainer"></div>
     </section>
 
-    <main id="ideasContainer"></main>
-  </div>
-
-  <!-- Add / Edit Idea Modal -->
-  <div class="modal-backdrop" id="ideaModalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ideaModalTitle">
-      <div class="modal-header">
-        <h2 id="ideaModalTitle">New Opportunity</h2>
-        <button type="button" class="icon-btn" id="closeIdeaModalBtn" aria-label="Close modal">✕</button>
-      </div>
-
-      <form id="ideaForm">
-        <input type="hidden" id="ideaId" />
-        <div class="form-grid">
-          <div class="form-group full">
-            <label for="ideaTitle">Idea / Opportunity Title *</label>
-            <input type="text" id="ideaTitle" required placeholder="e.g., Automated PDF Pay Stub Parser" />
-          </div>
-
-          <div class="form-group">
-            <label for="ideaCategory">Category</label>
-            <select id="ideaCategory">
-              <option value="AI & Automation">AI &amp; Automation</option>
-              <option value="Cybersecurity">Cybersecurity</option>
-              <option value="Digital Products">Digital Products</option>
-              <option value="SaaS / Micro-Tools">SaaS / Micro-Tools</option>
-              <option value="Client Services">Client Services</option>
-              <option value="Content & Media">Content &amp; Media</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="ideaStatus">Status</label>
-            <select id="ideaStatus">
-              <option value="Idea">Idea</option>
-              <option value="Validating">Validating</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Beta / Live">Beta / Live</option>
-              <option value="Launched">Launched</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="ideaPriority">Priority</label>
-            <select id="ideaPriority">
-              <option value="High">High</option>
-              <option value="Medium">Medium</option>
-              <option value="Low">Low</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="ideaRevenue">Est. Revenue ($)</label>
-            <div class="revenue-combo">
-              <input type="number" id="ideaRevenue" min="0" step="1" placeholder="39" />
-              <select id="ideaRevenueType" aria-label="Revenue billing type">
-                <option value="monthly">/mo</option>
-                <option value="one-time">one-time</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group full">
-            <label for="ideaUrl">Live App / Resource URL (optional)</label>
-            <input type="url" id="ideaUrl" placeholder="https://paystub-parser.streamlit.app/" />
-          </div>
-
-          <div class="form-group full">
-            <label for="ideaTags">Tags (comma-separated)</label>
-            <input type="text" id="ideaTags" placeholder="Streamlit, Gemini API, Beta, Fintech" />
-          </div>
-
-          <div class="form-group full">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <label for="ideaNotes">Notes, Validation &amp; Next Steps</label>
-              <button type="button" class="ai-btn" id="expandWithAiBtn">✨ Expand with Gemini</button>
-            </div>
-            <textarea id="ideaNotes" placeholder="Capture problem, target users, pricing, validation metrics, and next steps..."></textarea>
-          </div>
+    <!-- TAB 2: EMBEDDED PAY STUB PARSER -->
+    <section id="panel-parser" class="panel" role="tabpanel" aria-labelledby="tab-parser" hidden>
+      <div class="parser-header">
+        <div>
+          <h2>Automated PDF Pay Stub Parser (Beta)</h2>
+          <p>Use <strong>anonymized, redacted, or sample PDFs</strong> only during beta testing.</p>
         </div>
-
-        <div class="modal-footer">
-          <button type="button" id="cancelIdeaBtn">Cancel</button>
-          <button type="submit" class="primary">Save Opportunity</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- AI Coach Modal -->
-  <div class="modal-backdrop" id="aiCoachBackdrop">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiCoachTitle">
-      <div class="modal-header">
-        <h2 id="aiCoachTitle">✨ Gemini AI Coach</h2>
-        <button type="button" class="icon-btn" id="closeAiCoachBtn" aria-label="Close AI Coach">✕</button>
-      </div>
-
-      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;" id="aiCoachContext"></p>
-
-      <div class="ai-presets">
-        <button type="button" class="ai-btn" data-preset="action-plan">Next-Step Action Plan</button>
-        <button type="button" class="ai-btn" data-preset="risk-check">Market &amp; Risk Check</button>
-        <button type="button" class="ai-btn" data-preset="monetization">Monetization &amp; GTM</button>
-      </div>
-
-      <div class="form-group" style="margin-bottom:12px;">
-        <label for="aiCustomPrompt">Custom Question or Prompt</label>
-        <input type="text" id="aiCustomPrompt" placeholder="Ask Gemini anything about this opportunity..." />
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
-        <button type="button" class="primary" id="runAiCoachBtn">Generate with Gemini</button>
-      </div>
-
-      <div class="ai-output" id="aiCoachOutput">Select a quick prompt above or type a custom question, then click Generate with Gemini.</div>
-
-      <div class="modal-footer">
-        <button type="button" id="copyAiOutputBtn">Copy Response</button>
-        <button type="button" class="ai-btn" id="appendAiToNotesBtn">Append to Idea Notes</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- AI Settings Modal -->
-  <div class="modal-backdrop" id="aiSettingsBackdrop">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiSettingsTitle">
-      <div class="modal-header">
-        <h2 id="aiSettingsTitle">Gemini AI Settings</h2>
-        <button type="button" class="icon-btn" id="closeAiSettingsBtn" aria-label="Close AI Settings">✕</button>
-      </div>
-
-      <div class="form-group" style="margin-bottom:14px;">
-        <label for="geminiApiKeyInput">Gemini API Key (saved locally in this browser)</label>
-        <input type="password" id="geminiApiKeyInput" placeholder="AIza..." autocomplete="off" />
-        <div class="helper-text">
-          Get a key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Stored only in your browser's <code>localStorage</code>.
+        <div class="controls">
+          <button id="reloadParserBtn" type="button">Reload Embed</button>
+          <a
+            class="btn primary"
+            href="https://paystub-parser.streamlit.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Full Screen ↗
+          </a>
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom:14px;">
-        <label for="geminiModelInput">Model Name</label>
-        <input type="text" id="geminiModelInput" placeholder="gemini-2.5-flash" />
-        <div class="helper-text">Default: <code>gemini-2.5-flash</code></div>
+      <div class="embed-box" id="embedBox">
+        <div class="embed-placeholder">Loading Pay Stub Parser…</div>
       </div>
+    </section>
+  </main>
 
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-        <button type="button" id="testAiConnectionBtn">Test Connection</button>
-        <span id="testAiResult" class="helper-text"></span>
+  <dialog id="ideaDialog">
+    <form method="dialog" id="ideaForm" class="form-grid">
+      <h3 id="dialogTitle" style="margin:0;">New Idea</h3>
+      <input type="hidden" id="ideaId" />
+      <label>
+        Title
+        <input id="ideaTitle" required />
+      </label>
+      <div class="form-row">
+        <label>
+          Status
+          <select id="ideaStatus">
+            <option value="Concept">Concept</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Beta / Live">Beta / Live</option>
+          </select>
+        </label>
+        <label>
+          Priority (1 = Highest)
+          <input id="ideaPriority" type="number" min="1" max="5" value="2" />
+        </label>
       </div>
-
-      <div class="modal-footer">
-        <button type="button" class="danger" id="clearAiKeyBtn">Clear Key</button>
-        <button type="button" class="primary" id="saveAiSettingsBtn">Save Settings</button>
+      <div class="form-row">
+        <label>
+          Est. Monthly Revenue ($)
+          <input id="ideaRevenue" type="number" min="0" step="1" value="0" />
+        </label>
+        <label>
+          URL (optional)
+          <input id="ideaUrl" type="url" placeholder="https://..." />
+        </label>
       </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <label>
+        Notes
+        <textarea id="ideaNotes" rows="4"></textarea>
+      </label>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.25rem;">
+        <button type="button" id="cancelDialogBtn">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
 
   <script>
     const STORAGE_KEY = "sits_idea_hub_v1";
-    const AI_KEY_STORAGE = "sits_gemini_api_key";
-    const AI_MODEL_STORAGE = "sits_gemini_model";
-    const THEME_STORAGE = "sits_theme_mode";
+    const PARSER_BASE_URL = "https://paystub-parser.streamlit.app/?embed=true";
 
-    const PAYSTUB_PARSER_IDEA = {
-      id: "sits-paystub-parser-beta",
-      title: "Automated PDF Pay Stub Parser",
-      category: "AI & Automation",
-      status: "Beta / Live",
-      priority: "High",
-      revenue: 39,
-      revenueType: "monthly",
-      url: "https://paystub-parser.streamlit.app/",
-      tags: ["Streamlit", "Gemini API", "Batch PDF", "Beta", "Fintech"],
-      notes:
-        "Build complete and deployed on Streamlit Cloud!\n" +
-        "• Extracts gross pay, net pay, taxes, deductions, and YTD totals (including multi-stub PDFs selecting the latest pay date)\n" +
-        "• Editable st.data_editor table with math-check warnings and CSV/JSON
+    const STARTER_IDEAS = [
+      {
+        id: "paystub-parser",
+        title: "Automated PDF Pay Stub Parser",
+        status: "Beta / Live",
+        priority: 1,
+        revenue: 39,
+        url: "https://paystub-parser.streamlit.app/",
+        notes: "Batch PDF extraction with editable table and CSV/JSON export."
+      },
+      {
+        id: "sits-micro-audits",
+        title: "Workflow & Document Automation Audits",
+        status: "Concept",
+        priority: 2,
+        revenue: 500,
+        url: "",
+        notes: "Fixed-scope setup for small teams moving off manual spreadsheets."
+      }
+    ];
+
+    let state = {
+      theme: localStorage.getItem("sits_theme") || "dark",
+      view: "grid",
+      ideas: loadIdeas(),
+      parserMounted: false
+    };
+
+    function loadIdeas() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...STARTER_IDEAS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...STARTER_IDEAS];
+      } catch {
+        return [...STARTER_IDEAS];
+      }
+    }
+
+    function saveIdeas() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.ideas));
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("sits_theme", theme);
+      document.getElementById("themeToggle").textContent = `Theme: ${theme === "dark" ? "Dark" : "Light"}`;
+      if (state.parserMounted) {
+        mountParserIframe(true);
+      }
+    }
+
+    function mountParserIframe(forceReload = false) {
+      const box = document.getElementById("embedBox");
+      const themeFlag = state.theme === "dark" ? "&embed_options=dark_theme" : "&embed_options=light_theme";
+      const src = `${PARSER_BASE_URL}${themeFlag}`;
+      const existing = box.querySelector("iframe");
+
+      if (!existing || forceReload) {
+        box.innerHTML = `<iframe src="${src}" loading="lazy" title="Automated PDF Pay Stub Parser (Beta)"></iframe>`;
+      }
+      state.parserMounted = true;
+    }
+
+    function setActiveTab(tab) {
+      const isParser = tab === "parser";
+      document.getElementById("tab-hub").setAttribute("aria-selected", String(!isParser));
+      document.getElementById("tab-parser").setAttribute("aria-selected", String(isParser));
+      document.getElementById("panel-hub").hidden = isParser;
+      document.getElementById("panel-parser").hidden = !isParser;
+
+      if (isParser && !state.parserMounted) {
+        mountParserIframe(false);
+      }
+    }
+
+    function getFilteredIdeas() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      const sort = document.getElementById("sortSelect").value;
+
+      return state.ideas
+        .filter((item) => {
+          const matchesStatus = status === "all" || item.status === status;
+          const hay = `${item.title} ${item.notes || ""} ${item.status}`.toLowerCase();
+          return matchesStatus && (!q || hay.includes(q));
+        })
+        .sort((a, b) => {
+          if (sort === "revenue") return (Number(b.revenue) || 0) - (Number(a.revenue) || 0);
+          if (sort === "title") return a.title.localeCompare(b.title);
+          return (Number(a.priority) || 9) - (Number(b.priority) || 9);
+        });
+    }
+
+    function renderStats() {
+      const total = state.ideas.length;
+      const live = state.ideas.filter((i) => i.status === "Beta / Live").length;
+      const estMrr = state.ideas.reduce((sum, i) => sum + (Number(i.revenue) || 0), 0);
+      document.getElementById("stats").innerHTML = `
+        <div class="stat"><div class="label">Total Ideas</div><div class="value">${total}</div></div>
+        <div class="stat"><div class="label">Beta / Live</div><div class="value">${live}</div></div>
+        <div class="stat"><div class="label">Est. Monthly Revenue</div><div class="value">$${estMrr.toLocaleString()}</div></div>
+      `;
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderIdeas() {
+      renderStats();
+      const list = getFilteredIdeas();
+      const container = document.getElementById("ideasContainer");
+
+      if (!list.length) {
+        container.innerHTML = `<p class="meta">No matching ideas yet.</p>`;
+        return;
+      }
+
+      if (state.view === "table") {
+        container.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Est. MRR</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((item) => `
+                <tr>
+                  <td><strong>${escapeHtml(item.title)}</strong><div class="meta">${escapeHtml(item.notes || "")}</div></td>
+                  <td><span class="badge">${escapeHtml(item.status)}</span></td>
+                  <td>P${Number(item.priority) || 3}</td>
+                  <td>$${(Number(item.revenue) || 0).toLocaleString()}/mo</td>
+                  <td>
+                    <button type="button" onclick="openEdit('${item.id}')">Edit</button>
+                    <button type="button" onclick="deleteIdea('${item.id}')">Delete</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="grid">
+          ${list.map((item) => `
+            <article class="card">
+              <div class="card-top">
+                <h3>${escapeHtml(item.title)}</h3>
+                <span class="badge">${escapeHtml(item.status)}</span>
+              </div>
+              <div class="meta">Priority P${Number(item.priority) || 3} · $${(Number(item.revenue) || 0).toLocaleString()}/mo</div>
+              <p style="margin:0; font-size:0.9rem;">${escapeHtml(item.notes || "")}</p>
+              <div class="card-actions">
+                ${item.url ? `<a class="btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : ""}
+                <button type="button" onclick="openEdit('${item.id}')">Edit</button>
+                <button type="button" onclick="deleteIdea('${item.id}')">Delete</button>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    const dialog = document.getElementById("ideaDialog");
+
+    window.openEdit = function (id) {
+      const item = state.ideas.find((i) => i.id === id);
+      if (!item) return;
+      document.getElementById("dialogTitle").textContent = "Edit Idea";
+      document.getElementById("ideaId").value = item.id;
+      document.getElementById("ideaTitle").value = item.title;
+      document.getElementById("ideaStatus").value = item.status;
+      document.getElementById("ideaPriority").value = item.priority || 2;
+      document.getElementById("ideaRevenue").value = item.revenue || 0;
+      document.getElementById("ideaUrl").value = item.url || "";
+      document.getElementById("ideaNotes").value = item.notes || "";
+      dialog.showModal();
+    };
+
+    window.deleteIdea = function (id) {
+      state.ideas = state.ideas.filter((i) => i.id !== id);
+      saveIdeas();
+      renderIdeas();
+    };
+
+    document.getElementById("addIdeaBtn").addEventListener("click", () => {
+      document.getElementById("dialogTitle").textContent = "New Idea";
+      document.getElementById("ideaForm").reset();
+      document.getElementById("ideaId").value = "";
+      dialog.showModal();
+    });
+
+    document.getElementById("cancelDialogBtn").addEventListener("click", () => dialog.close());
+
+    document.getElementById("ideaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("ideaId").value || `idea-${Date.now()}`;
+      const record = {
+        id,
+        title: document.getElementById("ideaTitle").value.trim(),
+        status: document.getElementById("ideaStatus").value,
+        priority: Number(document.getElementById("ideaPriority").value) || 2,
+        revenue: Number(document.getElementById("ideaRevenue").value) || 0,
+        url: document.getElementById("ideaUrl").value.trim(),
+        notes: document.getElementById("ideaNotes").value.trim()
+      };
+      const idx = state.ideas.findIndex((i) => i.id === id);
+      if (idx >= 0) state.ideas[idx] = record;
+      else state.ideas.unshift(record);
+      saveIdeas();
+      renderIdeas();
+      dialog.close();
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const date = new Date().toISOString().slice(0, 10);
+      const blob = new Blob([JSON.stringify(state.ideas, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sits-idea-hub-backup-${date}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (Array.isArray(data)) {
+          state.ideas = data;
+          saveIdeas();
+          renderIdeas();
+        }
+      } catch {
+        alert("Invalid JSON backup file.");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("viewToggle").addEventListener("click", (e) => {
+      state.view = state.view === "grid" ? "table" : "grid";
+      e.target.textContent = `View: ${state.view === "grid" ? "Grid" : "Table"}`;
+      renderIdeas();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("tab-hub").addEventListener("click", () => setActiveTab("hub"));
+    document.getElementById("tab-parser").addEventListener("click", () => setActiveTab("parser"));
+    document.getElementById("reloadParserBtn").addEventListener("click", () => mountParserIframe(true));
+
+    ["searchInput", "statusFilter", "sortSelect"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderIdeas);
+      document.getElementById(id).addEventListener("change", renderIdeas);
+    });
+
+    applyTheme(state.theme);
+    renderIdeas();
+  </script>
+</body>
+</html>
